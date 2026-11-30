@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="The Tradekeep is Cinderrealm's player-to-player marketplace — browse live guide prices across 935 items and trade with other players.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tradekeep — Cinderrealm</title>
 <link rel="stylesheet" href="css/style.css?v=21">
@@ -42,7 +43,7 @@
   </div>
 </div>
 <footer>
-  <div><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a><a href="hiscores.html">Hiscores</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
+  <div><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a><a href="hiscores.html">Hiscores</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
   <div>Cinderrealm — World of Dunmere. An original fantasy MMORPG.</div>
   <div>© 2026 Cinderrealm. All rights reserved.</div>
 </footer>
@@ -59,8 +60,8 @@
   const results = document.getElementById('tk-results');
   const pagerEls = [document.getElementById('tk-pager'), document.getElementById('tk-pager2')];
   const qInput = document.getElementById('tk-q');
-  const API = 'https://cinderrealm.onrender.com/api/bourse';
-  const ICONS = 'https://cinderrealm.onrender.com/icons/items/';
+  const API = 'https://play.cinderrealm.com/api/bourse';
+  const ICONS = 'https://play.cinderrealm.com/icons/items/';
   const PER_PAGE = 25;
   const ALL = (window.TK_ITEMS || []).slice();
   const priceCache = {};
@@ -220,6 +221,6 @@
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
-<div class="mobile-play"><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
+<div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 </body>
 </html>
