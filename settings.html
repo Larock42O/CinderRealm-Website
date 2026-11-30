@@ -57,7 +57,7 @@
   </div>
 </div>
 <footer>
-  <div><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
+  <div><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
   <div>Cinderrealm — World of Dunmere. An original fantasy MMORPG.</div>
   <div>© 2026 Cinderrealm. All rights reserved.</div>
 </footer>
@@ -67,7 +67,7 @@
 // Account Settings — calls the /api/web/* endpoints. Until the server ships
 // them, every call 404s and the page says so honestly instead of pretending.
 (function () {
-  const API = 'https://cinderrealm.onrender.com';
+  const API = 'https://play.cinderrealm.com';
   const $ = (id) => document.getElementById(id);
   let webToken = null;
   try { webToken = sessionStorage.getItem('cinder_web_token'); } catch (e) {}
@@ -162,6 +162,6 @@
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
-<div class="mobile-play"><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
+<div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 </body>
 </html>
