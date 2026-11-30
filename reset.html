@@ -35,7 +35,7 @@
   </div>
 </div>
 <footer>
-  <div><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
+  <div><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
   <div>Cinderrealm — World of Dunmere. An original fantasy MMORPG.</div>
   <div>© 2026 Cinderrealm. All rights reserved.</div>
 </footer>
@@ -47,7 +47,7 @@
 // GET, and is stripped from the address bar once read (no referrer leak).
 (function () {
   const $ = (id) => document.getElementById(id);
-  const API = 'https://cinderrealm.onrender.com';
+  const API = 'https://play.cinderrealm.com';
   const params = new URLSearchParams(window.location.search);
   const token = params.get('token') || '';
   // Drop the token from the address bar as soon as we've read it.
@@ -95,6 +95,6 @@
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
-<div class="mobile-play"><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
+<div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 </body>
 </html>
