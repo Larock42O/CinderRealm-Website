@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="Cinderrealm is a free browser-based 3D fantasy MMORPG — 33 quests, 935 items, skills to 99, an arena and a player marketplace. No download; play free in your browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cinderrealm — World of Dunmere</title>
 <link rel="stylesheet" href="css/style.css?v=21">
@@ -25,10 +26,10 @@
       <h1>The forge<br>is <span>fading.</span></h1>
       <div class="spark">Your spark remains.</div>
       <p>The fire is going out. The gold, the glory and the monsters are still in there. Go create your legacy.</p>
-      <div class="actions"><a class="btn play" href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a><a class="btn ghost" href="world.html">Explore the World</a></div>
+      <div class="actions"><a class="btn play" href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a><a class="btn ghost" href="world.html">Explore the World</a></div>
     </div>
   </div>
-  <div class="stats"><div class="stat"><strong>33</strong><small>Quests in the realm</small></div><div class="stat"><strong>54</strong><small>Quest points to earn</small></div><div class="stat"><strong>483</strong><small>Items on the Tradekeep</small></div><div class="stat"><strong>Free</strong><small>Play in your browser</small></div></div>
+  <div class="stats"><div class="stat"><strong>33</strong><small>Quests in the realm</small></div><div class="stat"><strong>54</strong><small>Quest points to earn</small></div><div class="stat"><strong>935</strong><small>Items on the Tradekeep</small></div><div class="stat"><strong>Free</strong><small>Play in your browser</small></div></div>
   <p class="verified-note">Verified game figures only — no invented player counts or live activity.</p>
   <div class="ticker" aria-label="Realm highlights"><div class="ticker-track" id="ticker-track"><span>👑 <b>Highest score:</b> JennBear — 860 total level · 4,066,230 XP</span><span class="gem">◆</span><span><b>Runner-up:</b> Cx18130 — 819 total level · 2,470,923 XP</span><span class="gem">◆</span><span><b>Tradekeep’s priciest:</b> Pyrium greatsword — guide price 187,226 coins</span><span class="gem">◆</span><span><b>Realm feats:</b> the newest Vesskar kills and Ashfall Arena champions will scroll here</span><span class="gem">◆</span><span>👑 <b>Highest score:</b> JennBear — 860 total level · 4,066,230 XP</span><span class="gem">◆</span><span><b>Runner-up:</b> Cx18130 — 819 total level · 2,470,923 XP</span><span class="gem">◆</span><span><b>Tradekeep’s priciest:</b> Pyrium greatsword — guide price 187,226 coins</span><span class="gem">◆</span><span><b>Realm feats:</b> the newest Vesskar kills and Ashfall Arena champions will scroll here</span><span class="gem">◆</span></div></div>
   <div class="cols">
@@ -296,7 +297,7 @@
 
 <footer>
   <div>
-    <a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a>
+    <a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a>
     <a href="world.html">World</a><a href="hiscores.html">Hiscores</a><a href="polls.html">Polls</a>
     <a href="donate.html">Donate</a><a href="rules.html">Rules</a>
   </div>
@@ -322,7 +323,7 @@
   // The free tier sleeps and takes ~50–90s to wake; don't call it dead too soon.
   const warnTimer = setTimeout(() => waking(), 10000);
   const killTimer = setTimeout(() => ctrl.abort(), 120000);
-  fetch('https://cinderrealm.onrender.com/', { mode: 'no-cors', signal: ctrl.signal })
+  fetch('https://play.cinderrealm.com/', { mode: 'no-cors', signal: ctrl.signal })
     .then(() => { clearTimeout(warnTimer); clearTimeout(killTimer); up(); })
     .catch(() => { clearTimeout(warnTimer); clearTimeout(killTimer); down(); });
 })();
@@ -366,7 +367,7 @@
   const note = document.getElementById('home-hiscores-note');
   const top = document.getElementById('home-hiscores-top');
   if (!note || !top) return;
-  fetch('https://cinderrealm.onrender.com/api/hiscores?skill=total')
+  fetch('https://play.cinderrealm.com/api/hiscores?skill=total')
     .then((r) => { if (!r.ok) throw 0; return r.json(); })
     .then((rows) => {
       if (!rows || !rows.length) return;
@@ -385,7 +386,7 @@
 
 <script>
 (function(){
-  var API = 'https://cinderrealm.onrender.com';
+  var API = 'https://play.cinderrealm.com';
   function fmt(n){ return Number(n).toLocaleString('en-US'); }
   function j(u){ return fetch(u).then(function(r){ return r.json(); }); }
   // Build the banner ONCE, after every feed has settled. The old version
@@ -425,7 +426,7 @@
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
-<div class="mobile-play"><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
+<div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 <!-- copy verified 2026-11-27 -->
 </body>
 </html>
