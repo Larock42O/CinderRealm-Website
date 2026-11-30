@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="description" content="Cinderrealm polls — vote on what the realm builds next. Supporter votes carry extra weight.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Polls — Cinderrealm</title>
 <link rel="stylesheet" href="css/style.css?v=21">
@@ -26,7 +27,7 @@
   </div>
 </div>
 <footer>
-  <div><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a><a href="hiscores.html">Hiscores</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
+  <div><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a><a href="hiscores.html">Hiscores</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
   <div>Cinderrealm — World of Dunmere. An original fantasy MMORPG.</div>
   <div>© 2026 Cinderrealm. All rights reserved.</div>
 </footer>
@@ -141,7 +142,7 @@
       let webToken = null;
       try { webToken = sessionStorage.getItem('cinder_web_token'); } catch (err) {}
       if (webToken) headers.Authorization = 'Bearer ' + webToken;
-      const r = await fetch('https://cinderrealm.onrender.com/api/polls/vote', {
+      const r = await fetch('https://play.cinderrealm.com/api/polls/vote', {
         method: 'POST', headers,
         body: JSON.stringify({ poll: id, choice, token: (window.Cinder || {}).token || undefined }),
       });
@@ -165,7 +166,7 @@
   });
 
   // Try the server tallies; silently keep local mode if absent.
-  fetch('https://cinderrealm.onrender.com/api/polls')
+  fetch('https://play.cinderrealm.com/api/polls')
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => { if (d && d.polls) { SERVER = d; render(); } })
     .catch(() => {});
@@ -173,6 +174,6 @@
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
-<div class="mobile-play"><a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
+<div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 </body>
 </html>
