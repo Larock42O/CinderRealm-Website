@@ -8,7 +8,7 @@
  * shows a coming-soon notice — the old on-demand WS link sent hello
  * (world join) and is disabled. */
 (function () {
-  const WS_URL = 'wss://cinderrealm.onrender.com/ws-game';
+  const WS_URL = 'wss://play.cinderrealm.com/ws-game';
   const S = { ws: null, authed: false, name: null, token: null, tokenAt: 0, waiters: {} };
 
   function saveSession() {
@@ -98,7 +98,7 @@
             '<div class="prow"><span>Status</span><b>On the site</b></div>' +
             '<div class="prow"><span>Donation tier</span><b>' + rankLabel() + '</b></div>' +
             '<a href="settings.html">Account Settings</a>' +
-            '<a href="https://cinderrealm.onrender.com" target="_blank" rel="noopener">Play Now</a>' +
+            '<a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a>' +
             '<button data-act="logout">Log out</button>' +
           '</div>' +
         '</div>';
