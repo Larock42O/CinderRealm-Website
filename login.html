@@ -5,23 +5,40 @@
 <meta name="description" content="Log in to your Cinderrealm website account.">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log In — Cinderrealm</title>
+  <link rel="stylesheet" href="css/style.css?v=21">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=MedievalSharp&display=swap" rel="stylesheet">
-  <style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<style>
+    /* Login page on the realm-site design system (v21): same tokens as
+       css/style.css — basalt #242321, charcoal #2B2926, ember amber #C47735,
+       parchment #E7D8B9, Cinzel display type. All ids/classes the auth JS
+       uses are unchanged; only the presentation moved. */
     :root {
-      --gold-bright: #f0c352;
-      --gold-mid: #c89528;
-      --gold-dark: #7a5410;
-      --ember-red: #d3381a;
-      --ember-orange: #f86a21;
-      --bg-dark: #070504;
-      --panel-bg: rgba(16, 12, 10, 0.88);
-      --panel-border: #3d2c1d;
-      --text-light: #e8dbce;
-      --text-muted: #8c7a6b;
-      --font-title: 'Cinzel Decorative', 'Cinzel', serif;
-      --font-body: 'Cinzel', serif;
+      --amber: #c47735;
+      --amber2: #d68945;
+      --parch: #e7d8b9;
+      --parch-dim: #a99a7d;
+      --muted: #b8a888;
+      --ink: #171512;
+      --bg: #242321;
+      --panel: #2b2926;
+      --panel2: #332f2a;
+      --line: #4a4238;
+      /* legacy names kept as aliases so inline styles follow the new palette */
+      --gold-bright: #e7d8b9;
+      --gold-mid: #d68945;
+      --gold-dark: #6b543a;
+      --ember-red: #b5502a;
+      --ember-orange: #d68945;
+      --bg-dark: #242321;
+      --panel-bg: #2b2926;
+      --panel-border: #4a4238;
+      --text-light: #e7d8b9;
+      --text-muted: #a99a7d;
+      --font-title: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+      --font-head: 'Cinzel', Georgia, serif;
+      --font-body: Verdana, Geneva, sans-serif;
     }
 
     * {
@@ -35,8 +52,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--bg-dark);
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(196,119,53,0.07), transparent 55%);
       font-family: var(--font-body);
+      font-size: 14px;
       color: var(--text-light);
     }
 
@@ -54,7 +73,7 @@
     .overlay-vignette {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at center, transparent 30%, rgba(3, 2, 2, 0.85) 80%, rgba(0, 0, 0, 0.98) 100%);
+      background: radial-gradient(circle at center, transparent 55%, rgba(10, 9, 8, 0.5) 100%);
       z-index: 2;
       pointer-events: none;
     }
@@ -66,7 +85,7 @@
       transform: translateX(-50%);
       width: 80%;
       height: 300px;
-      background: radial-gradient(ellipse at bottom, rgba(211, 56, 26, 0.25) 0%, rgba(248, 106, 33, 0.1) 40%, transparent 70%);
+      background: radial-gradient(ellipse at bottom, rgba(196, 119, 53, 0.14) 0%, rgba(196, 119, 53, 0.05) 40%, transparent 70%);
       z-index: 2;
       pointer-events: none;
       filter: blur(40px);
@@ -90,19 +109,20 @@
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
-      background: rgba(20, 15, 12, 0.8);
-      border: 1px solid var(--panel-border);
-      border-radius: 4px;
+      background: #1d1c1a;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-family: var(--font-head);
       font-size: 0.75rem;
       letter-spacing: 1.5px;
-      color: var(--gold-mid);
+      color: var(--parch-dim);
       text-transform: uppercase;
     }
 
     .build-badge svg {
       width: 14px;
       height: 14px;
-      fill: var(--gold-mid);
+      fill: var(--amber2);
     }
 
     .utility-btns {
@@ -113,21 +133,20 @@
     .icon-btn {
       width: 38px;
       height: 38px;
-      background: rgba(20, 15, 12, 0.8);
-      border: 1px solid var(--panel-border);
-      border-radius: 4px;
+      background: #1d1c1a;
+      border: 1px solid var(--line);
+      border-radius: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: var(--gold-mid);
+      color: var(--parch-dim);
       transition: all 0.2s ease;
     }
 
     .icon-btn:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      box-shadow: 0 0 10px rgba(240, 195, 82, 0.2);
+      border-color: var(--amber);
+      color: var(--amber2);
     }
 
     /* Main Container */
@@ -152,22 +171,19 @@
     .title-logo {
       width: min(360px, 82vw);
       height: auto;
-      filter: drop-shadow(0 4px 18px rgba(0,0,0,0.9)) drop-shadow(0 0 24px rgba(240,195,82,0.15));
+      filter: drop-shadow(0 4px 18px rgba(0,0,0,0.55));
     }
 
     /* Main Login Panel Frame */
     .login-card {
       width: 100%;
       max-width: 420px;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 6px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9),
-                  inset 0 0 30px rgba(0, 0, 0, 0.8),
-                  0 0 15px rgba(200, 149, 40, 0.1);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
       padding: 28px;
       position: relative;
-      backdrop-filter: blur(8px);
     }
 
     /* Decorative Corner Brackets */
@@ -175,7 +191,7 @@
       position: absolute;
       width: 12px;
       height: 12px;
-      border-color: var(--gold-mid);
+      border-color: var(--amber);
       border-style: solid;
       pointer-events: none;
     }
@@ -187,7 +203,7 @@
     /* Tabs */
     .card-tabs {
       display: flex;
-      border-bottom: 1px solid var(--panel-border);
+      border-bottom: 1px solid var(--line);
       margin-bottom: 22px;
     }
 
@@ -196,8 +212,8 @@
       padding: 10px;
       background: none;
       border: none;
-      color: var(--text-muted);
-      font-family: var(--font-body);
+      color: var(--parch-dim);
+      font-family: var(--font-head);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
@@ -208,7 +224,7 @@
     }
 
     .tab-btn.active {
-      color: var(--gold-bright);
+      color: var(--amber2);
     }
 
     .tab-btn.active::after {
@@ -218,7 +234,7 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
     }
 
     /* Form Fields */
@@ -228,9 +244,10 @@
 
     .form-label {
       display: block;
+      font-family: var(--font-head);
       font-size: 0.75rem;
       letter-spacing: 1.5px;
-      color: var(--gold-mid);
+      color: var(--amber2);
       text-transform: uppercase;
       margin-bottom: 6px;
       font-weight: 700;
@@ -247,17 +264,17 @@
       left: 12px;
       width: 16px;
       height: 16px;
-      fill: var(--text-muted);
+      fill: var(--parch-dim);
       transition: fill 0.2s;
     }
 
     .form-input {
       width: 100%;
       padding: 12px 12px 12px 38px;
-      background: rgba(8, 6, 5, 0.8);
-      border: 1px solid #2a1f15;
-      border-radius: 4px;
-      color: var(--text-light);
+      background: #1d1c1a;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--parch);
       font-family: var(--font-body);
       font-size: 0.95rem;
       outline: none;
@@ -266,13 +283,13 @@
     }
 
     .form-input:focus {
-      border-color: var(--gold-mid);
-      box-shadow: 0 0 10px rgba(200, 149, 40, 0.2);
+      border-color: var(--amber);
+      box-shadow: 0 0 10px rgba(196, 119, 53, 0.25);
     }
 
     .form-input:focus + .input-icon,
     .form-input:focus ~ .input-icon {
-      fill: var(--gold-bright);
+      fill: var(--amber2);
     }
 
     #confirm-group { display: none; }
@@ -280,9 +297,9 @@
 
     /* Single Server Status Card */
     .server-status-card {
-      background: rgba(10, 8, 7, 0.6);
-      border: 1px solid var(--panel-border);
-      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 3px;
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -307,12 +324,12 @@
     .server-name {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-light);
+      color: var(--parch);
     }
 
     .server-meta {
       font-size: 0.7rem;
-      color: var(--text-muted);
+      color: var(--parch-dim);
     }
 
     /* Options Row */
@@ -329,28 +346,27 @@
       align-items: center;
       gap: 8px;
       cursor: pointer;
-      color: var(--text-muted);
+      color: var(--parch-dim);
     }
 
     .remember-me input {
-      accent-color: var(--gold-mid);
+      accent-color: var(--amber);
     }
 
-    /* Enter Realm Button (No icon) */
+    /* Enter Realm Button — the homepage's solid amber button */
     .submit-btn {
       width: 100%;
       padding: 14px;
-      background: linear-gradient(180deg, #8a1f11 0%, #521006 100%);
-      border: 1px solid var(--ember-red);
-      border-radius: 4px;
-      color: #fff;
-      font-family: var(--font-body);
-      font-weight: 900;
+      background: var(--amber);
+      border: 1px solid var(--amber);
+      border-radius: 3px;
+      color: var(--ink);
+      font-family: var(--font-head);
+      font-weight: 700;
       font-size: 1.05rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
@@ -358,15 +374,13 @@
     }
 
     .submit-btn:hover {
-      background: linear-gradient(180deg, #a82717 0%, #691508 100%);
-      border-color: var(--ember-orange);
-      box-shadow: 0 0 20px rgba(248, 106, 33, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transform: translateY(-1px);
+      background: var(--amber2);
+      border-color: var(--amber2);
+      color: var(--ink);
     }
 
     .submit-btn:active {
       transform: translateY(1px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
     /* Footer Info */
@@ -380,17 +394,17 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.75rem;
-      color: var(--text-muted);
+      color: var(--parch-dim);
       z-index: 10;
     }
 
     .bottom-bar a {
-      color: var(--gold-mid);
+      color: var(--amber2);
       text-decoration: none;
     }
 
     .bottom-bar a:hover {
-      color: var(--gold-bright);
+      color: var(--parch);
       text-decoration: underline;
     }
 
@@ -401,12 +415,11 @@
       right: -400px;
       width: 380px;
       height: 100%;
-      background: rgba(12, 9, 8, 0.95);
-      border-left: 1px solid var(--panel-border);
+      background: #242321;
+      border-left: 1px solid var(--line);
       z-index: 100;
       transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       padding: 30px;
-      backdrop-filter: blur(10px);
       overflow-y: auto;
     }
 
@@ -419,50 +432,50 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--panel-border);
+      border-bottom: 1px solid var(--line);
       padding-bottom: 12px;
     }
 
     .drawer-title {
       font-family: var(--font-title);
-      color: var(--gold-bright);
+      color: var(--parch);
       font-size: 1.1rem;
     }
 
     .close-btn {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: var(--parch-dim);
       cursor: pointer;
       font-size: 1.2rem;
     }
 
     .close-btn:hover {
-      color: var(--gold-bright);
+      color: var(--amber2);
     }
 
     .news-item {
       margin-bottom: 18px;
       padding-bottom: 14px;
-      border-bottom: 1px dashed rgba(61, 44, 29, 0.5);
+      border-bottom: 1px dashed var(--line);
     }
 
     .news-date {
       font-size: 0.7rem;
-      color: var(--gold-dark);
+      color: var(--parch-dim);
       margin-bottom: 4px;
     }
 
     .news-title {
       font-size: 0.9rem;
-      color: var(--gold-mid);
+      color: var(--amber2);
       font-weight: 700;
       margin-bottom: 6px;
     }
 
     .news-body {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--muted);
       line-height: 1.4;
     }
 
@@ -471,10 +484,10 @@
       display: none;
       margin-bottom: 14px;
       padding: 10px 12px;
-      background: rgba(211, 56, 26, 0.12);
-      border: 1px solid rgba(211, 56, 26, 0.5);
-      border-radius: 4px;
-      color: #f0a08a;
+      background: rgba(181, 80, 42, 0.12);
+      border: 1px solid rgba(181, 80, 42, 0.55);
+      border-radius: 3px;
+      color: #f0b49e;
       font-size: 0.8rem;
       line-height: 1.4;
     }
@@ -483,9 +496,9 @@
       display: none;
       margin-bottom: 14px;
       padding: 10px 12px;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.45);
-      border-radius: 4px;
+      background: rgba(143, 206, 127, 0.1);
+      border: 1px solid rgba(143, 206, 127, 0.45);
+      border-radius: 3px;
       color: #9fe6b8;
       font-size: 0.8rem;
       line-height: 1.4;
@@ -515,8 +528,8 @@
         bottom: 0;
         padding: 8px 12px;
         font-size: 0.62rem;
-        background: rgba(7, 5, 4, 0.9);
-        border-top: 1px solid var(--panel-border);
+        background: rgba(29, 28, 26, 0.95);
+        border-top: 1px solid var(--line);
       }
       .drawer { width: min(380px, 94vw); padding: 22px; }
     }
@@ -686,7 +699,7 @@
         this.speedX = (Math.random() - 0.5) * 0.8;
         this.opacity = Math.random() * 0.8 + 0.2;
         this.fadeSpeed = Math.random() * 0.005 + 0.002;
-        this.color = Math.random() > 0.4 ? '#f86a21' : '#d3381a';
+        this.color = Math.random() > 0.4 ? '#d68945' : '#c47735';
       }
 
       update() {
