@@ -44,7 +44,16 @@
           <ul><li>Everything in Flamebearer</li><li>Early access to test builds</li><li>A say in the members-world roadmap</li></ul>
           <div id="pp-forgepatron" class="ppbtn"></div>
         </div>
+        <div class="tier">
+          <h3>Honorary Donor</h3><div class="amt">Any amount</div>
+          <ul><li>Give what you can</li><li>Supporter badge on the site</li><li>Our eternal thanks</li></ul>
+          <label class="status" for="donor-amount">Your amount (USD)</label>
+          <input id="donor-amount" type="number" min="1" max="10000" step="1" value="3" style="width:110px;text-align:center;margin:4px 0 8px">
+          <p class="status err" id="donor-amount-err" style="display:none">Enter an amount of $1 or more.</p>
+          <div id="pp-anyamount" class="ppbtn"></div>
+        </div>
       </div>
+      <p class="status" style="margin-top:4px">Whatever you give sets your tier: <b style="color:var(--gold-hi)">$1–4 Honorary Donor</b> · <b style="color:var(--gold-hi)">$5–14 Sparkkeeper</b> · <b style="color:var(--gold-hi)">$15–29 Flamebearer</b> · <b style="color:var(--gold-hi)">$30+ Forge Patron</b>.</p>
       <p class="status" id="donate-done" style="display:none;margin-top:10px"></p>
     </div>
   </div>
@@ -139,6 +148,54 @@
       },
     }).render('#' + t.el);
   });
+  // Any-amount card (Jacob, 2026-12-02): the amount given sets the tier.
+  function anyTier(v) {
+    if (v >= 30) return 'Forge Patron';
+    if (v >= 15) return 'Flamebearer';
+    if (v >= 5) return 'Sparkkeeper';
+    return 'Honorary Donor';
+  }
+  function anyAmount() {
+    const inp = document.getElementById('donor-amount');
+    const err = document.getElementById('donor-amount-err');
+    const v = Math.floor(Number(inp && inp.value));
+    if (!v || v < 1) { if (err) err.style.display = ''; return null; }
+    if (err) err.style.display = 'none';
+    return v;
+  }
+  paypal.Buttons({
+    style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'donate' },
+    createOrder: function (data, actions) {
+      const name = charName();
+      if (!name) return Promise.reject(new Error('name required'));
+      const v = anyAmount();
+      if (!v) return Promise.reject(new Error('amount required'));
+      return actions.order.create({
+        purchase_units: [{
+          amount: { value: v.toFixed(2), currency_code: 'USD' },
+          custom_id: name.slice(0, 127),
+          description: 'Cinderrealm donation — ' + anyTier(v) + ' tier (character: ' + name + ')',
+        }],
+      });
+    },
+    onApprove: function (data, actions) {
+      return actions.order.capture().then(function (details) {
+        const name = charName() || 'hero';
+        const v = anyAmount() || 0;
+        const done = document.getElementById('donate-done');
+        done.style.display = '';
+        done.innerHTML = 'Thank you, <b style="color:var(--gold-hi)">' + Cinder.esc(name) +
+          '</b> — your <b>' + anyTier(v) + '</b> tier is recorded and will be granted in-game.';
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try { localStorage.setItem('cinder_donation', JSON.stringify({ tier: anyTier(v), amount: v.toFixed(2), name, at: Date.now() })); } catch (e) {}
+      });
+    },
+    onError: function () {
+      const done = document.getElementById('donate-done');
+      done.style.display = '';
+      done.textContent = 'Something went wrong with PayPal — please try again.';
+    },
+  }).render('#pp-anyamount');
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
