@@ -47,6 +47,36 @@
   strip.innerHTML = html;
   document.body.appendChild(strip);
 
+  /* Santa hat on the logo's C — Jacob's hat art, placed to his approved
+     mockup (back half of the C, raised, tipped back). Recomputed on resize. */
+  function placeHats() {
+    var logos = document.querySelectorAll('img[src*="logo.png"]');
+    logos.forEach(function (img) {
+      var parent = img.parentElement;
+      if (!parent) return;
+      if (getComputedStyle(parent).position === 'static') parent.style.position = 'relative';
+      var hat = parent.querySelector('.yule-hat');
+      if (!hat) {
+        hat = document.createElement('img');
+        hat.className = 'yule-hat';
+        hat.src = 'img/santa-hat.png?v=1';
+        hat.alt = '';
+        hat.style.cssText = 'position:absolute;pointer-events:none;z-index:5;transform:rotate(-14deg)';
+        parent.appendChild(hat);
+      }
+      var w = img.offsetWidth, h = img.offsetHeight;
+      var hatW = w * 0.211, hatH = hatW * 0.608;
+      hat.style.width = hatW + 'px';
+      hat.style.height = hatH + 'px';
+      hat.style.left = (img.offsetLeft + w * 0.054 - hatW / 2) + 'px';
+      hat.style.top = (img.offsetTop + h * 0.048 - hatH / 2) + 'px';
+    });
+  }
+  if (document.readyState === 'complete') placeHats();
+  else window.addEventListener('load', placeHats);
+  var yuleResize;
+  window.addEventListener('resize', function () { clearTimeout(yuleResize); yuleResize = setTimeout(placeHats, 150); });
+
   /* Falling snow. */
   if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var snow = document.createElement('div');
