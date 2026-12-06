@@ -54,19 +54,19 @@
         <div class="newsitem">
           <div class="thumb num">01</div>
           <div>
-            <div class="meta"><span class="cat">Community</span> \u00b7 5 December 2026</div>
-            <h3><a href="#">Top 25 on Scapelikes \u2014 and Donating by Card Is Here!</a></h3>
-            <p><strong>CinderRealm has climbed to #25 on the Scapelikes Top List</strong> \u2014 page one! The listing now shows our live player count, too. There is a vote pill beside the Login button at the top of this site, and a vote strip on the game page \u2014 every vote helps new players find the realm, so if you have not voted yet, it takes ten seconds.</p>
+            <div class="meta"><span class="cat">Community</span> · 5 December 2026</div>
+            <h3><a href="#">Top 25 on Scapelikes — and Donating by Card Is Here!</a></h3>
+            <p><strong>CinderRealm has climbed to #25 on the Scapelikes Top List</strong> — page one! The listing now shows our live player count, too. There is a vote pill beside the Login button at the top of this site, and a vote strip on the game page — every vote helps new players find the realm, so if you have not voted yet, it takes ten seconds.</p>
             <p><strong>No PayPal? No problem.</strong> The Donate page now takes cards through Stripe as well: pick your tier, enter your character name, and the same donor tiers, flame marks and glows apply, exactly as with PayPal. Thank you to everyone keeping the Forge lit!</p>
           </div>
         </div>
         <div class="newsitem">
           <div class="thumb num">02</div>
           <div>
-            <div class="meta"><span class="cat">Game Updates</span> \u00b7 5 December 2026</div>
+            <div class="meta"><span class="cat">Game Updates</span> · 5 December 2026</div>
             <h3><a href="#">A New Chatbox</a></h3>
-            <p><strong>The chatbox has been rebuilt.</strong> Filter tabs now run along the bottom \u2014 All, Game, Public, Private and Party \u2014 and every line is colour-coded: game messages in yellow, public chat in white, private messages in red, Party chat in blue and trading lines in purple.</p>
-            <p><strong>There is a Report button, too</strong> \u2014 if someone is breaking the rules, report them right from the chatbox and it goes straight to the team. The Devotion tab's prayer icons have also been redrawn, so your prayers are easier to spot at a glance.</p>
+            <p><strong>The chatbox has been rebuilt.</strong> Filter tabs now run along the bottom — All, Game, Public, Private and Party — and every line is colour-coded: game messages in yellow, public chat in white, private messages in red, Party chat in blue and trading lines in purple.</p>
+            <p><strong>There is a Report button, too</strong> — if someone is breaking the rules, report them right from the chatbox and it goes straight to the team. The Devotion tab's prayer icons have also been redrawn, so your prayers are easier to spot at a glance.</p>
           </div>
         </div>
         <div class="newsitem">
@@ -514,10 +514,10 @@
   var pTop = j(API + '/api/bourse/top?window=week').then(function(d){
     if(d && d.totalTrades > 0 && d.items && d.items.length){
       var t = d.items[0];
-      return '<b>Most sold on the Tradekeep this week:</b> ' + t.name + ' \u2014 ' + fmt(t.units) + ' sold in ' + fmt(t.trades) + ' trades';
+      return '<b>Most sold on the Tradekeep this week:</b> ' + t.name + ' — ' + fmt(t.units) + ' sold in ' + fmt(t.trades) + ' trades';
     }
     return j(API + '/api/bourse/price?item=pyrium_greatsword').then(function(p){
-      return (p && p.guide) ? '<b>Tradekeep\u2019s priciest:</b> Pyrium greatsword \u2014 guide price ' + fmt(p.guide) + ' coins' : null;
+      return (p && p.guide) ? '<b>Tradekeep\u2019s priciest:</b> Pyrium greatsword — guide price ' + fmt(p.guide) + ' coins' : null;
     }).catch(function(){ return null; });
   }).catch(function(){ return null; });
   var pActs = j(API + '/api/activity?limit=5').catch(function(){ return null; });
@@ -525,8 +525,8 @@
     var items = [];
     var rows = res[0];
     if(rows && rows.length){
-      items.push('\ud83d\udc51 <b>Highest score:</b> ' + rows[0].name + ' \u2014 ' + fmt(rows[0].level) + ' total level \u00b7 ' + fmt(rows[0].xp) + ' XP');
-      if(rows[1]) items.push('<b>Runner-up:</b> ' + rows[1].name + ' \u2014 ' + fmt(rows[1].level) + ' total level \u00b7 ' + fmt(rows[1].xp) + ' XP');
+      items.push('\ud83d\udc51 <b>Highest score:</b> ' + rows[0].name + ' — ' + fmt(rows[0].level) + ' total level · ' + fmt(rows[0].xp) + ' XP');
+      if(rows[1]) items.push('<b>Runner-up:</b> ' + rows[1].name + ' — ' + fmt(rows[1].level) + ' total level · ' + fmt(rows[1].xp) + ' XP');
     }
     if(res[1]) items.push(res[1]);
     var d = res[2];

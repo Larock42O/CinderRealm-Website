@@ -58,7 +58,7 @@
         </div>
       </div>
       <p class="status" style="margin-top:4px">Whatever you give sets your tier: <b style="color:var(--gold-hi)">$1–4 Honorary Donor</b> · <b style="color:var(--gold-hi)">$5–14 Sparkkeeper</b> · <b style="color:var(--gold-hi)">$15–29 Flamebearer</b> · <b style="color:var(--gold-hi)">$30+ Forge Patron</b>.</p>
-      <p class="status" style="margin-top:10px"><b style="color:var(--gold-hi)">No PayPal?</b> Every tier above also has a Donate by Card via Stripe button \u2014 same tiers, same emblem, matched from the character name you enter.</p>
+      <p class="status" style="margin-top:10px"><b style="color:var(--gold-hi)">No PayPal?</b> Every tier above also has a Donate by Card via Stripe button — same tiers, same emblem, matched from the character name you enter.</p>
       <p class="status" id="donate-done" style="display:none;margin-top:10px"></p>
     </div>
   </div>
@@ -124,7 +124,7 @@
     };
     wall.innerHTML = FOUNDERS.length
       ? FOUNDERS.map((f) => '<span style="border:1px solid var(--gold-dim);border-radius:20px;padding:6px 14px;color:var(--gold-hi)">' +
-          flameSvg(f.tier) + Cinder.esc(f.name) + ' <span class="status">\u00b7 ' + Cinder.esc(f.tier) + '</span></span>').join('')
+          flameSvg(f.tier) + Cinder.esc(f.name) + ' <span class="status">· ' + Cinder.esc(f.tier) + '</span></span>').join('')
       : '<span class="status"><i>No names etched yet.</i></span>';
   }
   const TIERS = [
