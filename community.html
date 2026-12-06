@@ -39,6 +39,13 @@
       <p><a class="btn" href="donate.html">Support the Forge</a></p>
     </div>
   </div>
+  <div class="panel">
+    <h2>The Founders' Wall</h2>
+    <div class="body">
+      <p>Every Flamebearer and Forge Patron is etched here — the heroes who kept the Forge lit in the early days.</p>
+      <div id="founders-wall" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+    </div>
+  </div>
 </div>
 <footer>
   <div><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Play Now</a><a href="hiscores.html">Hiscores</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></div>
@@ -47,6 +54,46 @@
 </footer>
 <script src="js/common.js?v=9"></script>
 <script src="js/embers.js?v=2"></script>
+<script>
+  /* Founders' Wall — add { name, tier } entries as donations are granted. */
+  const FOUNDERS = [
+    { name: 'Larock420', tier: 'Founder' },
+  ];
+  const wall = document.getElementById('founders-wall');
+  if (wall) {
+    /* The donor flame mark — the same shape and tier colours as the in-game emblem. */
+    const FLAME_PTS = [[0.10,-0.58,1],[0.02,-0.34],[0.24,-0.14],[0.36,0.10],[0.30,0.34],[0.14,0.50],[-0.02,0.45],[-0.22,0.50],[-0.36,0.36],[-0.38,0.10],[-0.47,-0.10,1],[-0.28,-0.03,1],[-0.22,-0.24,1],[-0.06,-0.36]];
+    const flamePath = (k, dy) => {
+      const P = FLAME_PTS.map(([px, py, sh]) => [50 + px * 100 * k, 50 + py * 100 * k + dy, sh]);
+      let d = 'M' + P[0][0].toFixed(1) + ' ' + P[0][1].toFixed(1);
+      for (let i = 1; i <= P.length; i++) {
+        const c = P[i % P.length], nx = P[(i + 1) % P.length];
+        if (c[2]) { d += 'L' + c[0].toFixed(1) + ' ' + c[1].toFixed(1); continue; }
+        const ex = nx[2] ? nx[0] : (c[0] + nx[0]) / 2, ey = nx[2] ? nx[1] : (c[1] + nx[1]) / 2;
+        d += 'Q' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+      }
+      return d + 'Z';
+    };
+    const TIER_STYLE = {
+      'Honorary Donor': { col: '#6ec6ff', core: '#d8f1ff' },
+      'Sparkkeeper':    { col: '#e8742a', core: '#ffc48a' },
+      'Flamebearer':    { col: '#ff9a14', core: '#ffe08a' },
+      'Forge Patron':   { col: '#ffd24a', core: '#fff2b0' },
+      'Founder':        { col: '#e9edf5', core: '#ffffff', halo: '#ffd24a', edge: '#ffd24a' },
+    };
+    const flameSvg = (tierName) => {
+      const t = TIER_STYLE[tierName] || TIER_STYLE['Flamebearer'];
+      const edge = t.edge || 'rgba(0,0,0,0.85)', glow = t.halo || t.col;
+      return '<svg width="13" height="15" viewBox="0 0 100 100" style="vertical-align:-2px;margin-right:6px;filter:drop-shadow(0 0 4px ' + glow + ')">' +
+        '<path d="' + flamePath(1, 2.5) + '" fill="' + t.col + '" stroke="' + edge + '" stroke-width="7" stroke-linejoin="round"/>' +
+        '<path d="' + flamePath(0.52, 18.5) + '" fill="' + t.core + '"/></svg>';
+    };
+    wall.innerHTML = FOUNDERS.length
+      ? FOUNDERS.map((f) => '<span style="border:1px solid var(--gold-dim);border-radius:20px;padding:6px 14px;color:var(--gold-hi)">' +
+          flameSvg(f.tier) + Cinder.esc(f.name) + ' <span class="status">· ' + Cinder.esc(f.tier) + '</span></span>').join('')
+      : '<span class="status"><i>No names etched yet.</i></span>';
+  }
+</script>
 <script src="js/nav.js?v=2"></script>
 <div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 <script src="js/yuletide.js?v=2"></script>
