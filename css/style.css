@@ -38,6 +38,7 @@ body::after {
 }
 .wrap, .topstrip, .masthead, footer { position: relative; z-index: 1; }
 .topstrip { z-index: 10; }
+.masthead { z-index: 30; }  /* profile dropdown (.pmenu) must paint over .wrap content */
 h1, h2, h3, .masthead .logo, .btn {
   font-family: 'Cinzel', Georgia, 'Times New Roman', serif;
 }
