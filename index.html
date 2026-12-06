@@ -10,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
 <style>.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.shots figcaption{font-size:13px;color:#cbbd9d;padding:6px 2px 0;line-height:1.45}.shots figcaption b{color:var(--gold-hi)}</style>
-</head>
+<style>@media (min-width:901px){.masthead{flex-wrap:nowrap}.masthead nav.bar a{padding-left:6px;padding-right:6px;font-size:12px}}@media (max-width:560px){#sl-vote-count{display:none}}</style></head>
 <body>
 <div class="masthead">
   <a class="logoimg" href="index.html" title="Back to the homepage"><img src="img/logo.png?v=7" alt="Cinderrealm — World of Dunmere"></a>
   <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav class="bar"><a href="index.html" class="active">Home</a><a href="index.html#chronicles">Chronicles</a><a href="world.html">World</a><a href="world.html#endgame">Endgame</a><a href="community.html">Community</a><a href="hiscores.html">Hiscores</a><a href="tradekeep.html">Tradekeep</a><a href="forums.html">Forums</a><a href="polls.html">Polls</a><a href="donate.html">Donate</a><a href="rules.html">Rules</a></nav>
-  <span data-profile class="mast-profile"></span><a class="btn loginbtn" href="login.html">Login</a>
+  <span id="sl-vote-pill" style="display:inline-flex;align-items:center;gap:6px;background:#2b2016;border:1px solid #8a6d3b;border-radius:6px;padding:3px 6px 3px 9px;margin-right:8px;font-family:Georgia,serif;vertical-align:middle;white-space:nowrap"><span style="color:#f3e5c8;font-size:12px">Cinderrealm <span id="sl-vote-count" style="color:#c9a86a">27 votes</span></span><a id="sl-vote-btn" href="https://scapelikes.com/vote/cinderrealm?utm_source=direct&amp;utm_medium=referral&amp;utm_campaign=vote_widget&amp;utm_content=vote_now" target="_blank" rel="noopener" style="background:#8bc34a;color:#14230a;font-weight:bold;font-size:12px;padding:3px 8px;border-radius:4px;text-decoration:none">Vote</a></span><span data-profile class="mast-profile"></span><a class="btn loginbtn" href="login.html">Login</a>
 </div>
 
 <div class="wrap">
@@ -529,5 +529,5 @@
 <div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 <!-- copy verified 2026-11-27 -->
 <script src="js/yuletide.js?v=2"></script>
-</body>
+<script>(function(){fetch("https://scapelikes.com/widget/vote/data/?slug=cinderrealm").then(function(r){return r.json()}).then(function(d){var c=document.getElementById("sl-vote-count");if(c&&d&&d.stats&&typeof d.stats.votes_total==="number")c.textContent=d.stats.votes_total+" votes";var b=document.getElementById("sl-vote-btn");if(b&&d&&d.vote&&d.vote.vote_url)b.href=d.vote.vote_url;}).catch(function(){});})();</script></body>
 </html>
