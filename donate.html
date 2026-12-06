@@ -17,15 +17,27 @@
   <nav class="bar"><a href="index.html">Home</a><a href="index.html#chronicles">Chronicles</a><a href="world.html">World</a><a href="world.html#endgame">Endgame</a><a href="community.html">Community</a><a href="hiscores.html">Hiscores</a><a href="tradekeep.html">Tradekeep</a><a href="forums.html">Forums</a><a href="polls.html">Polls</a><a href="donate.html" class="active">Donate</a><a href="rules.html">Rules</a></nav>
   <span data-profile class="mast-profile"></span><a class="btn loginbtn" href="login.html">Login</a>
 </div>
-<div class="wrap">
+<div class="wrap" id="donate-gate" style="display:none">
+  <div class="panel">
+    <h2>Fuel the Forge</h2>
+    <div class="body">
+      <p>Donations are tied to your account, so your tier, emblem and Founders' Wall place land on the right character. <b style="color:var(--gold-hi)">Sign in with your Cinderrealm account to donate.</b></p>
+      <p style="margin-top:12px">
+        <a class="btn" href="login.html?next=donate.html" style="margin-right:8px">Log In</a>
+        <a class="btn ghost" href="login.html?next=donate.html">Create Account</a>
+      </p>
+    </div>
+  </div>
+</div>
+<div class="wrap" id="donate-main" style="display:none">
   <div class="panel">
     <h2>Fuel the Forge</h2>
     <div class="body">
       <p>Cinderrealm is built by players, for players — no publishers, no investors, just the realm. Donations pay for the servers, the domain, and the long nights of development. Every coin goes back into Dunmere.</p>
       <p>Once the realm is fully established, donations end and a <b>members world</b> opens instead — with new skills, quests, monsters, and regions for supporters. Until then, your generosity is what keeps the Forge lit.</p>
       <div class="donor-name-row">
-        <label for="donor-name"><b style="color:var(--gold-hi)">Your character name</b> <span class="status">(required — this is how your tier gets granted in-game)</span></label>
-        <input id="donor-name" type="text" maxlength="24" placeholder="e.g. Larock" autocomplete="off">
+        <label for="donor-name"><b style="color:var(--gold-hi)">Your character name</b> <span class="status">(your signed-in account — this is who your tier is granted to)</span></label>
+        <input id="donor-name" type="text" maxlength="24" autocomplete="off" readonly>
         <p class="status err" id="donor-name-err" style="display:none">Enter your character name first.</p>
       </div>
       <div class="tiers">
@@ -33,19 +45,19 @@
           <h3>Sparkkeeper</h3><div class="amt">$5</div>
           <ul><li>Supporter badge on the site</li><li>Our eternal thanks</li></ul>
           <div id="pp-sparkkeeper" class="ppbtn"></div>
-          <a class="btn" href="https://donate.stripe.com/8x2cN5a6L0vJ1hR0wc87K01" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
+          <a class="btn" href="#" data-stripe="https://donate.stripe.com/8x2cN5a6L0vJ1hR0wc87K01" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
         </div>
         <div class="tier featured">
           <h3>Flamebearer</h3><div class="amt">$15</div>
           <ul><li>Supporter badge on the site</li><li>Name on the Founders' Wall</li><li>Vote weight in polls ×2</li></ul>
           <div id="pp-flamebearer" class="ppbtn"></div>
-          <a class="btn" href="https://donate.stripe.com/6oU00j92HguH4u3gva87K02" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
+          <a class="btn" href="#" data-stripe="https://donate.stripe.com/6oU00j92HguH4u3gva87K02" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
         </div>
         <div class="tier">
           <h3>Forge Patron</h3><div class="amt">$30</div>
           <ul><li>Everything in Flamebearer</li><li>Early access to test builds</li><li>A say in the members-world roadmap</li></ul>
           <div id="pp-forgepatron" class="ppbtn"></div>
-          <a class="btn" href="https://donate.stripe.com/8x228r5QvfqD6Cb4Ms87K03" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
+          <a class="btn" href="#" data-stripe="https://donate.stripe.com/8x228r5QvfqD6Cb4Ms87K03" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
         </div>
         <div class="tier">
           <h3>Honorary Donor</h3><div class="amt">Any amount</div>
@@ -54,7 +66,7 @@
           <input id="donor-amount" type="number" min="1" max="10000" step="1" value="3" style="width:110px;text-align:center;margin:4px 0 8px">
           <p class="status err" id="donor-amount-err" style="display:none">Enter an amount of $1 or more.</p>
           <div id="pp-anyamount" class="ppbtn"></div>
-          <a class="btn" href="https://donate.stripe.com/aFa14n1Af5Q38Kjen287K00" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
+          <a class="btn" href="#" data-stripe="https://donate.stripe.com/aFa14n1Af5Q38Kjen287K00" target="_blank" rel="noopener" style="display:block;text-align:center;background:#8a5a2b;color:#fff;padding:9px 10px;border-radius:6px;text-decoration:none;font-weight:bold;margin-top:8px">Donate by Card via Stripe</a>
         </div>
       </div>
       <p class="status" style="margin-top:4px">Whatever you give sets your tier: <b style="color:var(--gold-hi)">$1–4 Honorary Donor</b> · <b style="color:var(--gold-hi)">$5–14 Sparkkeeper</b> · <b style="color:var(--gold-hi)">$15–29 Flamebearer</b> · <b style="color:var(--gold-hi)">$30+ Forge Patron</b>.</p>
@@ -83,12 +95,46 @@
 </footer>
 <script src="js/common.js?v=9"></script>
 <script src="js/embers.js?v=2"></script>
-<script src="https://www.paypal.com/sdk/js?client-id=BAAqoFVd3eFJ-QcMDLrS9P3XA1H9D6CyO181XhwjQjW6Ja9AEoV07ROkifSwzTQWPLBuDCviLxDLRKIJCg&currency=USD&intent=capture&disable-funding=paylater"></script>
 <script>
-/* PayPal checkout: donor must enter their character name; it is attached to
- * the order as custom_id so Jacob can match every payment to a character in
- * his PayPal dashboard. Client ID is publishable (safe in page source). */
+/* Donations are account-gated (Jacob, 2026-12-06): the payment buttons and
+ * Stripe links exist only for a signed-in website session, the character
+ * name is locked to that account, and each step is beaconed to the server
+ * (POST /api/donate-event) so a donation can be tied to the account and the
+ * moment it was made. PayPal attaches the name as custom_id so every payment
+ * matches a character in the PayPal dashboard. The PayPal client ID is
+ * publishable (safe in page source). */
 (function () {
+  const authed = !!(window.Cinder && Cinder.authed && Cinder.name);
+  const gate = document.getElementById('donate-gate');
+  const main = document.getElementById('donate-main');
+  if (!authed) { if (gate) gate.style.display = ''; return; }
+  if (main) main.style.display = '';
+  function beacon(kind, extra) {
+    try {
+      fetch('https://play.cinderrealm.com/api/donate-event', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify(Object.assign({ token: Cinder.token || '', kind }, extra || {})),
+      }).catch(() => {});
+    } catch (e) {}
+    try {
+      const log = JSON.parse(localStorage.getItem('cinder_donate_events') || '[]');
+      log.push(Object.assign({ name: Cinder.name, kind, at: Date.now() }, extra || {}));
+      localStorage.setItem('cinder_donate_events', JSON.stringify(log.slice(-50)));
+    } catch (e) {}
+  }
+  beacon('page_view');
+  document.querySelectorAll('[data-stripe]').forEach((a) => {
+    a.setAttribute('href', a.getAttribute('data-stripe'));
+    a.addEventListener('click', () => beacon('stripe_click', { url: a.getAttribute('data-stripe') }));
+  });
+  const nameInp = document.getElementById('donor-name');
+  if (nameInp) nameInp.value = Cinder.name;
+  window.__donateBeacon = beacon;
+  const sdk = document.createElement('script');
+  sdk.src = 'https://www.paypal.com/sdk/js?client-id=BAAqoFVd3eFJ-QcMDLrS9P3XA1H9D6CyO181XhwjQjW6Ja9AEoV07ROkifSwzTQWPLBuDCviLxDLRKIJCg&currency=USD&intent=capture&disable-funding=paylater';
+  sdk.onload = () => initPayments();
+  document.body.appendChild(sdk);
+  function initPayments() {
   /* Founders' Wall — add { name, tier } entries as donations are granted. */
   const FOUNDERS = [
     { name: 'Larock420', tier: 'Founder' },
@@ -133,7 +179,7 @@
     { el: 'pp-forgepatron', name: 'Forge Patron', amount: '30.00' },
   ];
   function charName() {
-    const v = document.getElementById('donor-name').value.trim();
+    const v = (window.Cinder && Cinder.name) || document.getElementById('donor-name').value.trim();
     const err = document.getElementById('donor-name-err');
     if (!v) { err.style.display = ''; return null; }
     err.style.display = 'none';
@@ -170,6 +216,7 @@
           done.innerHTML = 'Thank you, <b style="color:var(--gold-hi)">' + Cinder.esc(name) +
             '</b> — your <b>' + t.name + '</b> tier is recorded and will be granted in-game.';
           done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          beacon('paypal_approve', { tier: t.name, amount: t.amount });
           try { localStorage.setItem('cinder_donation', JSON.stringify({ tier: t.name, amount: t.amount, name, at: Date.now() })); } catch (e) {}
         });
       },
@@ -219,6 +266,7 @@
         done.innerHTML = 'Thank you, <b style="color:var(--gold-hi)">' + Cinder.esc(name) +
           '</b> — your <b>' + anyTier(v) + '</b> tier is recorded and will be granted in-game.';
         done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        beacon('paypal_approve', { tier: anyTier(v), amount: v.toFixed(2) });
         try { localStorage.setItem('cinder_donation', JSON.stringify({ tier: anyTier(v), amount: v.toFixed(2), name, at: Date.now() })); } catch (e) {}
       });
     },
@@ -228,6 +276,7 @@
       done.textContent = 'Something went wrong with PayPal — please try again.';
     },
   }).render('#pp-anyamount');
+  }
 })();
 </script>
 <script src="js/nav.js?v=2"></script>
