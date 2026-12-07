@@ -1,0 +1,7 @@
+# Netlify only — Cloudflare Pages ignores this file.
+# The site lives at cinderrealm.com now; send every old-address visitor there.
+[[redirects]]
+  from = "/*"
+  to = "https://cinderrealm.com/:splat"
+  status = 301
+  force = true
