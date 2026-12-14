@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-<style>.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.shots figcaption{font-size:13px;color:#cbbd9d;padding:6px 2px 0;line-height:1.45}.shots figcaption b{color:var(--gold-hi)}</style>
+<style>.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}.shots figure{margin:0}.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px}.shots figcaption{font-size:13px;color:#cbbd9d;padding:6px 2px 0;line-height:1.45}.shots figcaption b{color:var(--gold-hi)}.online-now .online-count{display:flex;align-items:center;gap:9px;font-size:15px;color:var(--parch);margin-bottom:8px}.online-dot{width:10px;height:10px;border-radius:50%;background:var(--ember);box-shadow:0 0 8px var(--ember);flex-shrink:0}.online-names{display:flex;flex-wrap:wrap;gap:7px}.online-names .hero{border:1px solid var(--gold-dim);background:#1d1c1a;color:var(--gold-bright);padding:4px 11px;border-radius:3px;font-size:13px;letter-spacing:.03em}.online-names .none{color:var(--parch-dim);font-size:13px}</style>
 </head>
 <body>
 <div class="masthead">
@@ -32,6 +32,13 @@
   </div>
   <div class="stats"><div class="stat"><strong>33</strong><small>Quests in the realm</small></div><div class="stat"><strong>54</strong><small>Quest points to earn</small></div><div class="stat"><strong>953</strong><small>Items on the Tradekeep</small></div><div class="stat"><strong>Free</strong><small>Play in your browser</small></div></div>
   <p class="verified-note">Verified game figures only — no invented player counts or live activity.</p>
+  <div class="panel online-now" id="online-now">
+    <h2>Online now</h2>
+    <div class="body">
+      <p class="online-count"><span class="online-dot" aria-hidden="true"></span><span id="online-count">Checking who&rsquo;s in Dunmere&hellip;</span></p>
+      <div class="online-names" id="online-names"></div>
+    </div>
+  </div>
   <div class="ticker" aria-label="Realm highlights"><div class="ticker-track" id="ticker-track"><span>👑 <b>Highest score:</b> JennBear — 860 total level · 4,066,230 XP</span><span class="gem">◆</span><span><b>Runner-up:</b> Cx18130 — 819 total level · 2,470,923 XP</span><span class="gem">◆</span><span><b>Tradekeep’s priciest:</b> Pyrium greatsword — guide price 187,226 coins</span><span class="gem">◆</span><span><b>Realm feats:</b> the newest Vesskar kills and Ashfall Arena champions will scroll here</span><span class="gem">◆</span><span>👑 <b>Highest score:</b> JennBear — 860 total level · 4,066,230 XP</span><span class="gem">◆</span><span><b>Runner-up:</b> Cx18130 — 819 total level · 2,470,923 XP</span><span class="gem">◆</span><span><b>Tradekeep’s priciest:</b> Pyrium greatsword — guide price 187,226 coins</span><span class="gem">◆</span><span><b>Realm feats:</b> the newest Vesskar kills and Ashfall Arena champions will scroll here</span><span class="gem">◆</span></div></div>
 
   <div class="panel">
@@ -568,5 +575,22 @@
 <script src="js/nav.js?v=2"></script>
 <div class="mobile-play"><a href="https://play.cinderrealm.com" target="_blank" rel="noopener">Enter Dunmere — Play Free</a></div>
 <!-- copy verified 2026-11-27 -->
+<script>
+(function(){
+  var countEl=document.getElementById('online-count'), namesEl=document.getElementById('online-names');
+  if(!countEl||!namesEl) return;
+  function render(d){
+    var names=(d&&d.names)||[], n=(d&&typeof d.count==='number')?d.count:names.length;
+    countEl.textContent = n===0 ? 'No heroes in Dunmere right now \u2014 the forge is yours to light.' : (n===1 ? '1 hero in Dunmere right now' : n+' heroes in Dunmere right now');
+    namesEl.innerHTML='';
+    if(!names.length){ var s=document.createElement('span'); s.className='none'; s.textContent='Be the first in.'; namesEl.appendChild(s); return; }
+    names.forEach(function(name){ var c=document.createElement('span'); c.className='hero'; c.textContent=name; namesEl.appendChild(c); });
+  }
+  function load(){
+    fetch('https://cinderrealm.onrender.com/api/online',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(function(){ countEl.textContent='Couldn\'t reach the realm just now \u2014 try again in a moment.'; });
+  }
+  load(); setInterval(load, 45000);
+})();
+</script>
 </body>
 </html>
