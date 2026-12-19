@@ -92,7 +92,7 @@
 /* Donations are account-gated (Jacob, 2026-12-06): the payment buttons and
  * Stripe links exist only for a signed-in website session, the character
  * name is locked to that account, and each step is beaconed to the server
- * (POST /api/donate-event) so a donation can be tied to the account and the
+ * (POST /api/web/donate-event) so a donation can be tied to the account and the
  * moment it was made. PayPal attaches the name as custom_id so every payment
  * matches a character in the PayPal dashboard. The PayPal client ID is
  * publishable (safe in page source). */
@@ -104,8 +104,8 @@
   if (main) main.style.display = '';
   function beacon(kind, extra) {
     try {
-      fetch('https://play.cinderrealm.com/api/donate-event', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      fetch('https://play.cinderrealm.com/api/web/donate-event', {
+        method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify(Object.assign({ token: Cinder.token || '', kind }, extra || {})),
       }).catch(() => {});
     } catch (e) {}
